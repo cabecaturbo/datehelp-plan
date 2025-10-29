@@ -1,0 +1,46 @@
+import Fastify from "fastify";
+import * as dotenv from "dotenv";
+import { registerCors } from "./plugins/cors";
+import { registerLogger } from "./plugins/logger";
+import { registerValidation } from "./plugins/validation";
+import { registerErrorHandler } from "./plugins/error-handler";
+import { registerRoutes } from "./routes";
+
+dotenv.config();
+
+const app = Fastify({ logger: true });
+
+// Simple config exposure for conditional logic
+(app as any).config = { NODE_ENV: process.env.NODE_ENV };
+
+async function build() {
+  await registerLogger(app);
+  await registerCors(app);
+  await registerValidation(app);
+  await registerErrorHandler(app);
+  await registerRoutes(app);
+  await app.ready();
+  return app;
+}
+
+async function start() {
+  const port = Number(process.env.PORT ?? 3000);
+  const host = process.env.HOST ?? "0.0.0.0";
+  await build();
+  try {
+    await app.listen({ port, host });
+    app.log.info(`api listening on http://${host}:${port}`);
+  } catch (err) {
+    app.log.error(err);
+    process.exit(1);
+  }
+}
+
+// Start if run directly
+if (import.meta.url === `file://${process.argv[1]}`) {
+  start();
+}
+
+export { build };
+
+
