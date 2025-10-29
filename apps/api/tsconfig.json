@@ -8,8 +8,12 @@
     "strict": true,
     "skipLibCheck": true,
     "outDir": "dist",
-    "rootDirs": ["src", "../../packages/shared/src"],
-    "resolveJsonModule": true
+    "rootDirs": ["src", "shared"],
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["shared/*"]
+    }
   },
   "include": ["src"]
 }

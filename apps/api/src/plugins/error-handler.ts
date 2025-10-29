@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { ZodError } from "zod";
-import { Errors, HttpError } from "../../../../packages/shared/src/utils/errors";
+import { Errors, HttpError } from "@shared/utils/errors";
 
 export async function registerErrorHandler(app: FastifyInstance) {
   app.setErrorHandler((err: unknown, _req: FastifyRequest, reply: FastifyReply) => {

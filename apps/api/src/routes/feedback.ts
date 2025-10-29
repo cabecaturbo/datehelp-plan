@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { datePlanIdSchema, feedbackSchema, userIdSchema } from "../../../../packages/shared/src/validation/schemas";
+import { datePlanIdSchema, feedbackSchema, userIdSchema } from "@shared/validation/schemas";
 import { createFeedback, deleteFeedback, listFeedbackForPlan } from "../services/feedbackRepo";
 
 export async function registerFeedbackRoutes(app: FastifyInstance) {

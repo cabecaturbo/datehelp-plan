@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { generatePlanRequestSchema, generatePlanResponseSchema } from "../../../../packages/shared/src/validation/schemas";
+import { generatePlanRequestSchema, generatePlanResponseSchema } from "@shared/validation/schemas";
 import { getAiService } from "../../../../packages/ai-service/src";
 
 export async function registerPlanGenerateRoutes(app: FastifyInstance) {

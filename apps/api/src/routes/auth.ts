@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { Errors } from "../../../../packages/shared/src/utils/errors";
+import { Errors } from "@shared/utils/errors";
 
 export async function registerAuthRoutes(app: FastifyInstance) {
   app.post("/auth/signup", async (_req, reply) => {

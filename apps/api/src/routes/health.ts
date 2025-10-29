@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { healthResponseSchema } from "../../../../packages/shared/src/validation/schemas";
+import { healthResponseSchema } from "@shared/validation/schemas";
 import pkg from "../../package.json" assert { type: "json" };
 
 export async function registerHealthRoutes(app: FastifyInstance) {

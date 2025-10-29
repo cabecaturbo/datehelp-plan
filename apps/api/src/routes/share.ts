@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { datePlanIdSchema } from "../../../../packages/shared/src/validation/schemas";
+import { datePlanIdSchema } from "@shared/validation/schemas";
 import { getDatePlan } from "../services/datePlanRepo";
 
 export async function registerShareRoutes(app: FastifyInstance) {

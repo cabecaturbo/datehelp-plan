@@ -24,12 +24,19 @@ NEXT_PUBLIC_API_URL=https://<staging-api-host>
 (cd apps/api && npm ci || npm i --no-audit --no-fund && npx prisma generate && npm run typecheck && npm test)
 (cd apps/web && npm ci || npm i --no-audit --no-fund && npm run typecheck && npm run build)
 ```
-2. Deploy API to staging (platform-specific). Ensure port/host envs are set.
+2. Deploy API to staging on Vercel
+   - Project root: `apps/api`
+   - Vercel will detect `api/index.ts` and deploy as Node Functions
+   - Set envs: `NODE_ENV=production`, `USE_DB=true`, `DATABASE_URL=<postgres-connection-string>` (or `USE_DB=false`)
+   - No custom build required for API
 3. Verify:
    - GET /health returns ok
    - POST /plans/generate → POST /plans → GET /share/:id works
    - Profile save and feedback submit OK
-4. Deploy Web to staging with NEXT_PUBLIC_API_URL set to API endpoint.
+4. Deploy Web to staging on Vercel
+   - Project root: `apps/web`
+   - Framework: Next.js (auto)
+   - Set env: `NEXT_PUBLIC_API_URL=https://<api-project>.vercel.app`
 5. Run e2e smoke against staging URL (optional gate).
 
 ## Rollback

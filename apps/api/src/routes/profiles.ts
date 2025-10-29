@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { profileSchema, userIdSchema } from "../../../../packages/shared/src/validation/schemas";
+import { profileSchema, userIdSchema } from "@shared/validation/schemas";
 import { getProfile, upsertProfile } from "../services/profileRepo";
 
 export async function registerProfileRoutes(app: FastifyInstance) {

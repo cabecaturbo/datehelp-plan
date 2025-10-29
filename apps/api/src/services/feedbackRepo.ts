@@ -1,6 +1,6 @@
 import { getPrisma } from "./prismaClient";
 import type { z } from "zod";
-import { feedbackSchema } from "../../../../packages/shared/src/validation/schemas";
+import { feedbackSchema } from "@shared/validation/schemas";
 
 export type Feedback = z.infer<typeof feedbackSchema>;
 

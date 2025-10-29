@@ -1,6 +1,6 @@
 import { getPrisma } from "./prismaClient";
 import type { z } from "zod";
-import { profileSchema } from "../../../../packages/shared/src/validation/schemas";
+import { profileSchema } from "@shared/validation/schemas";
 
 export type Profile = z.infer<typeof profileSchema>;
 

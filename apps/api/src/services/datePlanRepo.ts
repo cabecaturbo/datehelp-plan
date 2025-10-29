@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import type { CreateDatePlanRequest } from "../../../../packages/shared/src/validation/schemas";
+import type { CreateDatePlanRequest } from "@shared/validation/schemas";
 import { getPrisma } from "./prismaClient";
 
 interface StoredDatePlan {

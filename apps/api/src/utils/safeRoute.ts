@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import { HttpError, Errors } from "../../../../packages/shared/src/utils/errors";
+import { HttpError, Errors } from "@shared/utils/errors";
 
 type RouteHandler = (req: FastifyRequest, reply: FastifyReply) => unknown | Promise<unknown>;
 
