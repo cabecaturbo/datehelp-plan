@@ -13,7 +13,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "postinstall": "node scripts/copy-shared.cjs"
+    "postinstall": "node scripts/copy-shared.cjs && npm run build"
   },
   "dependencies": {
     "fastify": "^4.27.2",
