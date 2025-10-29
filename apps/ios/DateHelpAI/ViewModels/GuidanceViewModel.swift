@@ -19,6 +19,14 @@ final class GuidanceViewModel: ObservableObject {
             self.error = "Failed to analyze conversation"
         }
     }
+
+    init() {
+        NotificationCenter.default.addObserver(forName: NSNotification.Name("seedMessages"), object: nil, queue: .main) { note in
+            if let msgs = note.object as? [ConversationMessage] {
+                self.messages = msgs
+            }
+        }
+    }
 }
 
 
