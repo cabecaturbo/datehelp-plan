@@ -41,3 +41,13 @@ Smoke flow
 ## Consumer MVP (iOS) — Conversation Guidance
 Import screenshots → OCR on device → redact → 3 suggestions + rationale + “Ask for date” variants.
 Contracts live in `packages/shared/src/validation/schemas.ts`. See `docs/design/adr/0001-conversation-guidance-pivot.md`.
+
+### iOS quick run (Simulator)
+- Open `apps/ios/DateHelpAI.xcodeproj` in Xcode 15+
+- Set env var `API_URL` in the scheme to your API (e.g., http://localhost:3000)
+- Run the `DateHelpAI` target → tap “Try Now” → add a few messages → “Get guidance”
+
+### TestFlight checklist
+- App Store Connect: create app, bundle id
+- Add In-App Purchase (monthly) but keep UI stubbed until server receipts wired
+- Upload build, invite testers, share demo script

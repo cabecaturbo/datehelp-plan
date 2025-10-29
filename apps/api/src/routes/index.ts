@@ -6,6 +6,7 @@ import { registerProfileRoutes } from "./profiles";
 import { registerPlanGenerateRoutes } from "./plans-generate";
 import { registerShareRoutes } from "./share";
 import { registerFeedbackRoutes } from "./feedback";
+import { registerConversationRoutes } from "./conversation";
 
 export async function registerRoutes(app: FastifyInstance) {
 	await registerHealthRoutes(app);
@@ -15,6 +16,7 @@ export async function registerRoutes(app: FastifyInstance) {
 	await registerPlanGenerateRoutes(app);
 	await registerShareRoutes(app);
 	await registerFeedbackRoutes(app);
+  await registerConversationRoutes(app);
 }
 
 

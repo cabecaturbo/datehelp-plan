@@ -6,7 +6,8 @@ export default defineConfig({
   css: { postcss: null },
   resolve: {
     alias: {
-      "@shared": path.resolve(__dirname, "shared"),
+      // Point to monorepo shared sources during tests to avoid stale copies
+      "@shared": path.resolve(__dirname, "../../packages/shared/src"),
     },
   },
   test: {
