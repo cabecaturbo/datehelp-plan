@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import * as dotenv from "dotenv";
 import { registerCors } from "./plugins/cors";
 import { registerLogger } from "./plugins/logger";
+import { registerSecurity } from "./plugins/security";
 import { registerValidation } from "./plugins/validation";
 import { registerErrorHandler } from "./plugins/error-handler";
 import { registerRoutes } from "./routes";
@@ -13,6 +14,7 @@ async function build() {
   // Simple config exposure for conditional logic
   (app as any).config = { NODE_ENV: process.env.NODE_ENV };
   await registerLogger(app);
+  await registerSecurity(app);
   await registerCors(app);
   await registerValidation(app);
   await registerErrorHandler(app);
