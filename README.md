@@ -37,3 +37,7 @@ Smoke flow
 2. `/plans/generate` → generate → save
 3. Plan detail → submit feedback
 4. Share link opens public plan page
+
+## Consumer MVP (iOS) — Conversation Guidance
+Import screenshots → OCR on device → redact → 3 suggestions + rationale + “Ask for date” variants.
+Contracts live in `packages/shared/src/validation/schemas.ts`. See `docs/design/adr/0001-conversation-guidance-pivot.md`.

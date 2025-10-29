@@ -22,11 +22,29 @@
   - User can create a profile, input constraints (budget, time, interests).
   - AI suggests date plans; user can refine and save.
   - Shareable link.
+  - iOS conversation guidance MVP (pivot captured in ADR-0001):
+    - Import dating-app screenshots → on-device OCR → review text.
+    - Redact names/handles/phones locally; send only redacted text to API.
+    - Receive 3 guided suggestions (reply + rationale + next two turns).
+    - “Ask for date” action returns polite/direct variants with time windows.
+    - Free: 2 analyses/day; Pro: $9.99/mo (StoreKit 2 ready; can stub).
+    - No raw images stored on server by default.
   - Web UI covers profile, generate, refine, save, list, share.
   - API contracts documented in `docs/api/contracts.md` for iOS.
 - v1:
   - Ratings/feedback loop to improve suggestions.
   - Basic admin moderation.
+  - Tone sliders; history; analytics; improved redaction.
+  - Optional RAG with vetted dating tips; model fine-tuning once data accrues.
+
+## 4.1 API Contracts (iOS Conversation MVP)
+- POST /conversation/analyze
+  - Request: { userId, messages: [{speaker: "you"|"them", text}], tone?: {playful, direct, polite} }
+  - Response: { suggestions: [{reply, rationale, nextTurns[]}], safety: {toxic, pii} }
+
+- POST /conversation/ask-for-date
+  - Request: { context, windows: string[], style: "polite"|"direct"|"playful" }
+  - Response: { variants: string[] }
 
 ## 5. Architecture Overview
 - Monorepo: `apps/`, `packages/`, `docs/`, `tests/`.
