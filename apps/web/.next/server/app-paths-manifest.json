@@ -1,6 +1,12 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
+  "/admin/feedback/page": "app/admin/feedback/page.js",
   "/page": "app/page.js",
   "/health/page": "app/health/page.js",
-  "/plans/new/page": "app/plans/new/page.js"
+  "/plans/page": "app/plans/page.js",
+  "/plans/generate/page": "app/plans/generate/page.js",
+  "/plans/[id]/page": "app/plans/[id]/page.js",
+  "/plans/new/page": "app/plans/new/page.js",
+  "/profile/page": "app/profile/page.js",
+  "/share/[id]/page": "app/share/[id]/page.js"
 }

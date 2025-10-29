@@ -22,6 +22,8 @@
   - User can create a profile, input constraints (budget, time, interests).
   - AI suggests date plans; user can refine and save.
   - Shareable link.
+  - Web UI covers profile, generate, refine, save, list, share.
+  - API contracts documented in `docs/api/contracts.md` for iOS.
 - v1:
   - Ratings/feedback loop to improve suggestions.
   - Basic admin moderation.
@@ -51,6 +53,12 @@
 - Lint/typecheck clean.
 - Docs updated (this plan + relevant ADR if decision changed).
 - Security checklist run for auth/PII changes.
+
+## 7.1 Current MVP Status
+- API: profiles, plans (create/list/get/refine), share, generate (stub AI)
+- Web: profile page, generate/refine/save, list, detail, share
+- CI: typecheck/tests/build; extend to e2e next
+- Docs: API contracts added; security checklist present
 
 ## 8. Coding Standards
 - Types: strict TS everywhere.

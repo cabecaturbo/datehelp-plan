@@ -52,6 +52,24 @@ export const createDatePlanResponseSchema = z.object({
   id: datePlanIdSchema,
 });
 
+export const generatePlanRequestSchema = z.object({
+  userId: userIdSchema,
+  titleHint: z.string().optional(),
+  summaryContext: z.string().optional(),
+  interests: z.array(z.string()).optional(),
+});
+
+export const generatePlanResponseSchema = z.object({
+  title: z.string(),
+  summary: z.string(),
+  steps: z.array(z.string()),
+  tags: z.array(z.string()),
+});
+
+export const sharePlanResponseSchema = z.object({
+  shareId: z.string(),
+});
+
 export const healthResponseSchema = z.object({
   status: z.literal("ok"),
   uptime: z.number(),

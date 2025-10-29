@@ -33,6 +33,9 @@ export default function NewPlanPage() {
 			}
 			const data = await res.json();
 			setResult(data.id);
+			const stored = JSON.parse(localStorage.getItem('created_plan_ids') || '[]');
+			stored.unshift(data.id);
+			localStorage.setItem('created_plan_ids', JSON.stringify(stored.slice(0, 20)));
 		} catch (err: any) {
 			setError(err.message || 'Unknown error');
 		}

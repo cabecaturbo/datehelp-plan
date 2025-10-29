@@ -23,12 +23,18 @@ jobs:
         working-directory: apps/api
         run: npm ci || npm install --no-audit --no-fund
 
+      - name: Generate Prisma Client (API)
+        working-directory: apps/api
+        run: npx prisma generate
+
       - name: Typecheck API
         working-directory: apps/api
         run: npm run typecheck
 
-      - name: Test API
+      - name: Test API (unit/contract/e2e)
         working-directory: apps/api
+        env:
+          USE_DB: "false"
         run: npm test --silent
 
       - name: Install Web deps

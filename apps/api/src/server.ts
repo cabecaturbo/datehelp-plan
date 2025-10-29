@@ -8,12 +8,10 @@ import { registerRoutes } from "./routes";
 
 dotenv.config();
 
-const app = Fastify({ logger: true });
-
-// Simple config exposure for conditional logic
-(app as any).config = { NODE_ENV: process.env.NODE_ENV };
-
 async function build() {
+  const app = Fastify({ logger: true });
+  // Simple config exposure for conditional logic
+  (app as any).config = { NODE_ENV: process.env.NODE_ENV };
   await registerLogger(app);
   await registerCors(app);
   await registerValidation(app);
@@ -26,7 +24,7 @@ async function build() {
 async function start() {
   const port = Number(process.env.PORT ?? 3000);
   const host = process.env.HOST ?? "0.0.0.0";
-  await build();
+  const app = await build();
   try {
     await app.listen({ port, host });
     app.log.info(`api listening on http://${host}:${port}`);
