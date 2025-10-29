@@ -1,0 +1,55 @@
+name: datehelp.ai
+version: 0.1
+owners:
+  product: your-handle
+  tech_lead: tbd
+goals:
+  - id: G1
+    text: Ship MVP across web+api with core planning flow
+  - id: G2
+    text: Shared types/utilities live in packages/shared
+  - id: G3
+    text: iOS consumes API; no platform-only business logic
+  - id: G4
+    text: Privacy-first minimal PII storage
+  - id: G5
+    text: Tests gate merges; core flows have e2e
+non_goals:
+  - id: NG1
+    text: Real-time collaboration
+  - id: NG2
+    text: Complex paid subscriptions
+  - id: NG3
+    text: Multi-tenant admin beyond basics
+constraints:
+  - typed_errors_required
+  - validate_inputs_at_boundaries
+  - strict_ts
+  - update_docs_on_change
+definition_of_done:
+  - unit_tests_pass
+  - contract_tests_pass
+  - e2e_smoke_pass
+  - lint_typecheck_clean
+  - docs_updated
+  - security_checklist_run
+directories:
+  apps_api: apps/api
+  apps_web: apps/web
+  apps_ios: apps/ios
+  packages_shared: packages/shared
+references:
+  plan_md: docs/PLAN.md
+  adrs: docs/design/adr
+milestones:
+  - id: M1
+    title: MVP
+    deliverables:
+      - plan creation, refinement, save, share
+      - api contracts stable
+  - id: M2
+    title: Feedback and Admin basics
+    deliverables:
+      - rating loop, moderation basics
+
+

@@ -1,0 +1,26 @@
+# Project guardrails for Cursor
+
+Always consult these documents before proposing or making changes:
+- docs/plan.yml (authoritative goals, non-goals, constraints, DoD)
+- docs/PLAN.md (human-readable plan and architecture)
+
+Requirements for every change:
+1. Cite which goals (G1–G5) the change advances. If none, challenge the change.
+2. Check non_goals; if conflicted, do not proceed without an ADR.
+3. Enforce constraints in docs/plan.yml (typed errors, strict TS, input validation, docs updated).
+4. Definition of Done must pass: unit/contract/e2e, lint/typecheck, docs updated, security checklist as applicable.
+5. Significant decisions must include or create an ADR in docs/design/adr/ and be linked in PRs.
+
+Review checklist (apply to PRs and auto-reviews):
+- Goals referenced and aligned
+- Non-goals not violated (or ADR present)
+- Tests updated/added and passing
+- Types strict, no any
+- Boundary validation present
+- Docs updated (PLAN.md section or ADR)
+
+Directories of record:
+- apps/api, apps/web, apps/ios, packages/shared
+- docs/design/adr for decisions
+
+When in doubt, ask to update PLAN.md or create an ADR before coding.
