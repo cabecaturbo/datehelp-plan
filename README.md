@@ -18,3 +18,22 @@ Prereqs: Node 20+, local env files (see `docs/development/env-setup.md`).
   - `cd apps/web && npm ci && npm run dev`
 
 CI runs typecheck, build, and API tests on pushes/PRs to `main`.
+
+## Staging on Vercel
+
+API (`apps/api`)
+- Node Functions via `apps/api/vercel.json`.
+- Env: `NODE_ENV=production`, `USE_DB=false` (no DB) or add `DATABASE_URL` and set `USE_DB=true`.
+- Build: postinstall runs `node scripts/copy-shared.cjs && npm run build` to emit `dist/`.
+- Handler: `apps/api/api/index.ts` imports the compiled server `../dist/server.js`.
+- Health: `GET /health` → `{ status: "ok", uptime, version }`.
+
+Web (`apps/web`)
+- Env: `NEXT_PUBLIC_API_URL=https://<api-project>.vercel.app`.
+- Deploy as Next.js app.
+
+Smoke flow
+1. `/profile` → save
+2. `/plans/generate` → generate → save
+3. Plan detail → submit feedback
+4. Share link opens public plan page
