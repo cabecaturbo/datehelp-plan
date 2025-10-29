@@ -28,6 +28,21 @@ struct GuidanceView: View {
                 }
             }
 
+            VStack(alignment: .leading) {
+                Text("Tone")
+                HStack {
+                    VStack { Text("Playful")
+                        Slider(value: Binding(get: { vm.tone.playful }, set: { vm.tone.playful = $0 }), in: 0...1)
+                    }
+                    VStack { Text("Direct")
+                        Slider(value: Binding(get: { vm.tone.direct }, set: { vm.tone.direct = $0 }), in: 0...1)
+                    }
+                    VStack { Text("Polite")
+                        Slider(value: Binding(get: { vm.tone.polite }, set: { vm.tone.polite = $0 }), in: 0...1)
+                    }
+                }
+            }
+
             Button(action: { Task { await vm.analyze() } }) {
                 vm.isLoading ? AnyView(ProgressView()) : AnyView(Text("Get guidance"))
             }
@@ -44,6 +59,15 @@ struct GuidanceView: View {
                     .padding(8)
                     .background(Color(.secondarySystemBackground))
                     .cornerRadius(8)
+                }
+                Button("Ask for date variants") {
+                    Task { await vm.askForDate(context: "Coffee chat", windows: ["Thu 7pm", "Sat 3pm"]) }
+                }
+                if !vm.askVariants.isEmpty {
+                    Text("Ask variants").font(.headline)
+                    ForEach(vm.askVariants, id: \.self) { v in
+                        Text(v).padding(6).background(Color(.tertiarySystemFill)).cornerRadius(6)
+                    }
                 }
             }
             Spacer()

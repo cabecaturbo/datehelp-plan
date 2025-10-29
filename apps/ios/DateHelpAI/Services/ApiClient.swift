@@ -30,6 +30,23 @@ final class ApiClient {
         }
         return try JSONDecoder().decode(GuidanceResponse.self, from: data)
     }
+
+    struct AskRequest: Codable { let context: String; let windows: [String]; let style: String }
+    struct AskResponse: Codable { let variants: [String] }
+
+    func askForDate(context: String, windows: [String], style: String = "polite") async throws -> [String] {
+        let req = AskRequest(context: context, windows: windows, style: style)
+        var urlReq = URLRequest(url: baseURL.appendingPathComponent("/conversation/ask-for-date"))
+        urlReq.httpMethod = "POST"
+        urlReq.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        urlReq.httpBody = try JSONEncoder().encode(req)
+        let (data, resp) = try await session.data(for: urlReq)
+        guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw NSError(domain: "ApiClient", code: 2)
+        }
+        let parsed = try JSONDecoder().decode(AskResponse.self, from: data)
+        return parsed.variants
+    }
 }
 
 

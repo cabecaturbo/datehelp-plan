@@ -7,16 +7,28 @@ final class GuidanceViewModel: ObservableObject {
     @Published var suggestions: [Suggestion] = []
     @Published var isLoading = false
     @Published var error: String?
+    @Published var tone = ToneConfig()
+    @Published var askVariants: [String] = []
 
     func analyze() async {
         isLoading = true
         defer { isLoading = false }
         do {
             let redacted = messages.map { ConversationMessage(id: $0.id, speaker: $0.speaker, text: RedactionService.redactPII($0.text)) }
-            let resp = try await ApiClient.shared.analyze(userId: "demo-user", messages: redacted, tone: nil)
+            let resp = try await ApiClient.shared.analyze(userId: "demo-user", messages: redacted, tone: tone)
             self.suggestions = resp.suggestions
         } catch {
             self.error = "Failed to analyze conversation"
+        }
+    }
+
+    func askForDate(context: String, windows: [String]) async {
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            self.askVariants = try await ApiClient.shared.askForDate(context: context, windows: windows, style: tone.polite >= 0.7 ? "polite" : (tone.direct >= 0.7 ? "direct" : "playful"))
+        } catch {
+            self.error = "Failed to generate ask-for-date"
         }
     }
 
