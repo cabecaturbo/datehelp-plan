@@ -32,7 +32,6 @@
   - `apps/api`: Node/Express (or Fastify), Prisma + Postgres, auth.
   - `apps/web`: Next.js app, SSR where sensible.
   - `apps/ios`: SwiftUI client, thin; all business logic via API.
-  - `apps/reddit-bot`: automation (out of scope for MVP if needed).
 - Shared:
   - `packages/shared`: types, validation, error contracts.
   - `packages/ai-client`, `packages/ai-service`: LLM orchestration contracts.
