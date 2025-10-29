@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "http";
-import { build } from "../src/server";
+import { build } from "../dist/server.js";
 
 let appPromise: ReturnType<typeof build> | null = null;
 
