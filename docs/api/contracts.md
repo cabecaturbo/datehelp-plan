@@ -57,6 +57,29 @@ DatePlan:
   - 200: { id, title, summary, steps[], tags[] } | 404
   - Note: excludes userId and PII.
 
+## Conversation Guidance (iOS MVP)
+- POST /conversation/analyze
+  - Body: { userId, messages: [{ speaker: "you"|"them", text }], tone?: { playful?, direct?, polite? } }
+  - 200:
+    ```
+    {
+      "suggestions": [{
+        "reply": string,
+        "rationale": string,
+        "nextTurns": string[],
+        "category": "question" | "statement" | "pass"
+      }],
+      "safety": { "toxic": boolean, "pii": boolean }
+    }
+    ```
+  - Notes: client performs OCR + PII redaction; send only redacted text.
+
+- POST /conversation/ask-for-date
+  - Body: { context: string, windows: string[], style: "polite"|"direct"|"playful" }
+  - 200: { variants: string[] }
+
+Quota/Pricing (MVP): One free analysis total, then subscription at $9.99/mo (client-gated).
+
 ## Errors
 - 400 { code: "validation_error", message, details? }
 - 404 { code: "not_found", message }

@@ -9,14 +9,20 @@ final class GuidanceViewModel: ObservableObject {
     @Published var error: String?
     @Published var tone = ToneConfig()
     @Published var askVariants: [String] = []
+    @Published var showPaywall: Bool = false
 
     func analyze() async {
+        guard PaywallService.shared.canAnalyze() else {
+            showPaywall = true
+            return
+        }
         isLoading = true
         defer { isLoading = false }
         do {
             let redacted = messages.map { ConversationMessage(id: $0.id, speaker: $0.speaker, text: RedactionService.redactPII($0.text)) }
             let resp = try await ApiClient.shared.analyze(userId: "demo-user", messages: redacted, tone: tone)
             self.suggestions = resp.suggestions
+            PaywallService.shared.incrementUsageIfNeeded()
         } catch {
             self.error = "Failed to analyze conversation"
         }

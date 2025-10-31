@@ -16,6 +16,7 @@ describe("conversation endpoints", () => {
       .expect(200);
     expect(Array.isArray(res.body.suggestions)).toBe(true);
     expect(res.body.suggestions[0].reply).toBeTruthy();
+    expect(["question","statement","pass"]).toContain(res.body.suggestions[0].category);
   });
 
   it("returns ask-for-date variants", async () => {

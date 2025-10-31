@@ -22,11 +22,15 @@ NEXT_PUBLIC_API_URL=https://api.<prod-domain>
 ```
 
 ## Steps
-1. CI green on main (typecheck/tests/e2e/build).
-2. Deploy API with envs and DB; run prisma generate/migrate.
-3. Smoke check /health, core flows, share.
-4. Deploy Web pointing to API URL; re-verify.
+1. CI green on main (typecheck/tests/build).
+2. Vercel (API): Project → Root Directory `apps/api` → Install `npm ci` → Build `npm run build` → Env `OPENAI_API_KEY` (and `OPENAI_MODEL` optional).
+3. Smoke check API `/health` and conversation endpoints.
+4. Vercel (Web): Project → Root Directory `apps/web` → Install `npm ci` → Build `npm run build`.
 5. Enable alerts and dashboards.
+
+## Vercel Monorepo Notes
+- API routes are wired by `apps/api/vercel.json` to `apps/api/api/index.ts`.
+- Images are not uploaded; only redacted text hits the API.
 
 ## Rollback
 - Redeploy previous artifact; retain DB backups.

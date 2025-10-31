@@ -19,16 +19,20 @@ struct ToneConfig: Codable {
     var polite: Double = 0.5
 }
 
+enum SuggestionCategory: String, Codable { case question, statement, pass }
+
 struct Suggestion: Identifiable, Codable {
     let id: UUID
     let reply: String
     let rationale: String
     let nextTurns: [String]
-    init(id: UUID = UUID(), reply: String, rationale: String, nextTurns: [String]) {
+    let category: SuggestionCategory
+    init(id: UUID = UUID(), reply: String, rationale: String, nextTurns: [String], category: SuggestionCategory) {
         self.id = id
         self.reply = reply
         self.rationale = rationale
         self.nextTurns = nextTurns
+        self.category = category
     }
 }
 

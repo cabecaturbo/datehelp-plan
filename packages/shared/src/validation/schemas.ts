@@ -99,10 +99,13 @@ export const conversationAnalysisRequestSchema = z.object({
   tone: toneConfigSchema.optional(),
 });
 
+export const suggestionCategorySchema = z.enum(["question", "statement", "pass"]);
+
 export const suggestionSchema = z.object({
   reply: z.string().min(1),
   rationale: z.string().min(1),
   nextTurns: z.array(z.string()).default([]),
+  category: suggestionCategorySchema
 });
 
 export const safetySchema = z.object({ toxic: z.boolean().default(false), pii: z.boolean().default(false) });

@@ -27,7 +27,7 @@
     - Redact names/handles/phones locally; send only redacted text to API.
     - Receive 3 guided suggestions (reply + rationale + next two turns).
     - “Ask for date” action returns polite/direct variants with time windows.
-    - Free: 2 analyses/day; Pro: $9.99/mo (StoreKit 2 ready; can stub).
+    - Free: 1 analysis total; Pro: $9.99/mo (StoreKit 2 client-gated; MVP).
     - No raw images stored on server by default.
   - Web UI covers profile, generate, refine, save, list, share.
   - API contracts documented in `docs/api/contracts.md` for iOS.

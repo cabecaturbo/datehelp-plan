@@ -46,6 +46,9 @@ struct GuidanceView: View {
             Button(action: { Task { await vm.analyze() } }) {
                 vm.isLoading ? AnyView(ProgressView()) : AnyView(Text("Get guidance"))
             }
+            .sheet(isPresented: $vm.showPaywall) {
+                PaywallView()
+            }
 
             if let err = vm.error { Text(err).foregroundColor(.red) }
 
@@ -53,7 +56,17 @@ struct GuidanceView: View {
                 Text("Suggestions").font(.headline)
                 ForEach(vm.suggestions) { s in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(s.reply).font(.body)
+                        HStack {
+                            Text(s.reply).font(.body)
+                            Spacer()
+                            Text(s.category.rawValue.capitalized)
+                                .font(.caption2)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Color.blue.opacity(0.15))
+                                .foregroundColor(.blue)
+                                .cornerRadius(10)
+                        }
                         Text(s.rationale).font(.caption).foregroundColor(.secondary)
                     }
                     .padding(8)

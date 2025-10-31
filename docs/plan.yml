@@ -47,6 +47,9 @@ milestones:
     deliverables:
       - plan creation, refinement, save, share
       - api contracts stable
+pricing:
+  free_quota: one_total
+  subscription: 9.99_month
   - id: M2
     title: Feedback and Admin basics
     deliverables:
